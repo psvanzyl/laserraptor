@@ -114,7 +114,7 @@ export default function Header() {
 
 function RaptorMark() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" className="shrink-0">
+    <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true" className="shrink-0">
       <defs>
         <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#3ce9ff" />
@@ -122,8 +122,23 @@ function RaptorMark() {
           <stop offset="100%" stopColor="#ffb43d" />
         </linearGradient>
       </defs>
-      <path d="M3 20 L11 4 L13.6 9.4 L21 10.8 L14.2 13 L12.6 20 L9.4 13.4 Z" fill="url(#mark)" />
-      <circle cx="12.4" cy="9" r="1.1" fill="#08060f" />
+      {/* raptor-eye mark: brow + gradient iris + knife-edge slit */}
+      <path
+        d="M4 22 Q18 13 34 17 L40 15.5 L60 9"
+        fill="none"
+        stroke="url(#mark)"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M10 40 L24 28.5 L34 27 L46 31 Q56 35 55 44 L40 50 L20 49 Q9 47 10 40 Z"
+        fill="url(#mark)"
+        stroke="#fff"
+        strokeOpacity="0.55"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+      <path d="M34 28 L35.4 36 L35.4 44 L34 50 L32.6 44 L32.6 36 Z" fill="#08060f" />
     </svg>
   );
 }

@@ -1,21 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- LaserRaptor raptor-eye mark. Single silhouette, legible at favicon size. -->
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="lr-grad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#3ce9ff"/>
       <stop offset="55%" stop-color="#ff2e88"/>
       <stop offset="100%" stop-color="#ffb43d"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="10" fill="#08060f"/>
-  <rect x="1" y="1" width="62" height="62" rx="10" fill="none" stroke="#241b3d"/>
-  <!-- raptor brow line -->
-  <path d="M10 22 L24 16 L38 19 L52 12" fill="none" stroke="url(#g)" stroke-width="3.2" stroke-linecap="round"/>
-  <!-- eye: angular almond, magenta -->
-  <path d="M17 34 L32 24 L47 34 L32 43 Z" fill="none" stroke="#ff2e88" stroke-width="2.6" stroke-linejoin="round"/>
-  <!-- iris: cyan -->
-  <circle cx="32" cy="33" r="7" fill="none" stroke="#3ce9ff" stroke-width="2.2"/>
-  <!-- slit pupil, ink -->
-  <path d="M32 28 L34.5 33 L32 38.5 L29.5 33 Z" fill="#08060f"/>
-  <!-- highlight -->
-  <circle cx="34.5" cy="31" r="1.5" fill="#ffb43d"/>
+  <!-- aggressive brow ridge, swept -->
+  <path d="M4 22 Q18 13 34 17 L40 15.5 L60 9" fill="none" stroke="url(#lr-grad)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- eye: solid gradient iris; dark slit reads sharpest -->
+  <path d="M10 40 L24 28.5 L34 27 L46 31 Q56 35 55 44 L40 50 L20 49 Q9 47 10 40 Z"
+        fill="url(#lr-grad)" stroke="#fff" stroke-width="1.2" stroke-opacity="0.55" stroke-linejoin="round"/>
+  <!-- thin knife-edge dark slit pupil (predator: no glossy glint) -->
+  <path d="M34 28 L35.4 36 L35.4 44 L34 50 L32.6 44 L32.6 36 Z" fill="#08060f"/>
 </svg>
