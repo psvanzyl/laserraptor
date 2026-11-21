@@ -127,7 +127,7 @@ export default function BroomyChat() {
             <div>
               <p className="font-display text-sm tracking-[0.1em] text-ink">BROOMY DEMO</p>
               <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted">
-                sensei · 262k · EU-hosted
+                bonsai · gpu-02 · EU-hosted
               </p>
             </div>
             <button
