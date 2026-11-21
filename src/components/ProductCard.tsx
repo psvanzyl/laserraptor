@@ -3,14 +3,16 @@ import type { Product } from "@/content/site";
 
 export default function ProductCard({ product, index }: { product: Product; index: number }) {
   const live = product.status === "LIVE";
-  const accent = product.tone === "magenta" ? "text-magenta" : "text-cyan";
-  const dot = product.tone === "magenta" ? "bg-magenta" : "bg-cyan";
+  const toneMap = { magenta: "text-magenta", cyan: "text-cyan", amber: "text-amber-300" } as const;
+  const dotMap = { magenta: "bg-magenta", cyan: "bg-cyan", amber: "bg-amber-300" } as const;
+  const accent = toneMap[product.tone] ?? "text-cyan";
+  const dot = dotMap[product.tone] ?? "bg-cyan";
 
   return (
     <article className="bevel panel tilt group relative flex h-full flex-col overflow-hidden">
-      <div className="flex items-center justify-between border-b border-line px-5 py-3">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
         <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
-          P.{String(index + 1).padStart(2, "0")} — {product.kicker}
+          {product.category}
         </span>
         <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
           <span className={`h-1.5 w-1.5 rounded-full ${dot} shadow-[0_0_8px_currentColor] ${accent}`} />

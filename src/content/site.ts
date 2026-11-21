@@ -4,7 +4,7 @@ export const SITE = {
   url: "https://laserraptor.eu",
   tagline: "Software with sharp teeth",
   description:
-    "LaserRaptor is an independent software lab in Den Haag. We build data-heavy web products with arcade attitude — Gavel, Realty and whatever hatches next.",
+    "LaserRaptor is an independent software lab in Den Haag. Web apps, mobile apps and data tools for public procurement and government data — Gavel, Realty, the dexs and whatever hatches next.",
   email: "info@laserraptor.eu",
   location: "Den Haag, NL",
   nav: [
@@ -14,59 +14,163 @@ export const SITE = {
   ],
 };
 
+export type ProductCategory = "web app" | "app" | "government";
+
 export type Product = {
   slug: string;
   name: string;
+  category: ProductCategory;
   kicker: string;
   status: "LIVE" | "IN THE WORKSHOP";
-  tone: "magenta" | "cyan";
+  tone: "magenta" | "cyan" | "amber";
   summary: string;
   points: string[];
   href?: string;
   hrefLabel?: string;
   domain: string;
-  image: string;
-  imageAlt: string;
+};
+
+export const CATEGORY_META: Record<ProductCategory, { title: string; blurb: string }> = {
+  "web app": {
+    title: "Web apps",
+    blurb: "Open in any browser. Same official data, one schema, one standard.",
+  },
+  app: {
+    title: "Mobile apps",
+    blurb: "Native Android builds of the line. On the phone, over a bad connection.",
+  },
+  government: {
+    title: "Government data projects",
+    blurb: "Public registers, court data and EU datasets, turned into something usable.",
+  },
 };
 
 export const PRODUCTS: Product[] = [
   {
-    slug: "gavel",
-    name: "Gavel",
-    kicker: "Auction platform",
-    status: "LIVE",
-    tone: "magenta",
-    summary:
-      "The engine under the line: official auction data harvested, normalised and served as maps, filters and dossiers. Its first portal is Realty.",
-    points: [
-      "Official sources, deduplicated and normalised",
-      "One record per object, one price",
-      "Map, list and dossier views over the same data",
-    ],
-    href: "https://gavelll.eu",
-    hrefLabel: "gavelll.eu",
-    domain: "realty.gavel.laserraptor.eu",
-    image: "/img/raptor-street.webp",
-    imageAlt: "A raptor in a red bomber jacket with a railgun on a neon-lit street beside a DeLorean",
-  },
-  {
     slug: "realty",
     name: "Realty",
-    kicker: "Property auctions",
+    category: "government",
+    kicker: "Property auctions · ZVG",
     status: "LIVE",
     tone: "cyan",
     summary:
-      "The property portal on the Gavel engine: German foreclosure auctions with photos, court documents and a dossier per object. This is the site that used to answer at gavelll.eu.",
+      "German foreclosure (Zwangsversteigerung) auctions with photos, court documents and a dossier per object. The property portal on the Gavel engine — this is the real website.",
     points: [
       "Zwangsversteigerung listings from official courts",
       "Photos and documents per object",
       "DE · EN · NL · FR · IT",
     ],
-    href: "https://gavelll.eu",
-    hrefLabel: "gavelll.eu",
+    href: "https://realty.gavel.laserraptor.eu",
+    hrefLabel: "realty.gavel",
     domain: "realty.gavel.laserraptor.eu",
-    image: "/img/mercenary.webp",
-    imageAlt: "A T-Rex mercenary in a bomber jacket with a cannon, standing in a burning city",
+  },
+  {
+    slug: "gavel",
+    name: "Gavel",
+    category: "government",
+    kicker: "Auction engine",
+    status: "LIVE",
+    tone: "magenta",
+    summary:
+      "The engine under the line: official auction data harvested, normalised and served as maps, filters and dossiers. Realty is its first live portal on EU foreclosure data.",
+    points: [
+      "Official sources, deduplicated and normalised",
+      "One record per object, one price",
+      "Map, list and dossier views over the same data",
+    ],
+    href: "https://realty.gavel.laserraptor.eu",
+    hrefLabel: "realty.gavel",
+    domain: "gavel.laserraptor.eu",
+  },
+  {
+    slug: "hardware",
+    name: "Hardware Gavel",
+    category: "web app",
+    kicker: "PC, server and laptop auctions",
+    status: "LIVE",
+    tone: "amber",
+    summary:
+      "Business hardware sold through public auctions across Europe: servers, laptops, routers. Follow lots, get a dossier, bid with the same sharp standard.",
+    points: [
+      "PC, server and laptop lots across Europe",
+      "Live and upcoming auctions",
+      "Dossier per device, from the official notice",
+    ],
+    href: "https://hardware.gavel.laserraptor.eu",
+    hrefLabel: "hardware.gavel",
+    domain: "hardware.gavel.laserraptor.eu",
+  },
+  {
+    slug: "carddex",
+    name: "Pokédex / Carddex",
+    category: "app",
+    kicker: "Trading cards",
+    status: "LIVE",
+    tone: "cyan",
+    summary:
+      "Every Pokémon card, in every language, with prices. Scan, search and sleeve your collection — on the web and as an Android app.",
+    points: [
+      "Every Pokémon card, every language",
+      "Live market prices",
+      "Android app + web",
+    ],
+    href: "https://poke.dex.laserraptor.eu",
+    hrefLabel: "poke.dex",
+    domain: "poke.dex.laserraptor.eu",
+  },
+  {
+    slug: "footballdex",
+    name: "Footballdex",
+    category: "web app",
+    kicker: "Footballers",
+    status: "LIVE",
+    tone: "cyan",
+    summary:
+      "Every footballer in the world, searchable. One record per player, one source of truth, fast.",
+    points: [
+      "Every footballer in the world, searchable",
+      "One record per player",
+      "Fast autocomplete over the line",
+    ],
+    href: "https://football.dex.laserraptor.eu",
+    hrefLabel: "football.dex",
+    domain: "football.dex.laserraptor.eu",
+  },
+  {
+    slug: "rugbydex",
+    name: "Rugbydex",
+    category: "web app",
+    kicker: "Rugby players",
+    status: "LIVE",
+    tone: "cyan",
+    summary:
+      "Every rugby player in the world, in one index. The same one-record-per-person standard as the other dexs.",
+    points: [
+      "Every rugby player in the world",
+      "One record per player",
+      "Sharp, searchable front end",
+    ],
+    href: "https://rugby.dex.laserraptor.eu",
+    hrefLabel: "rugby.dex",
+    domain: "rugby.dex.laserraptor.eu",
+  },
+  {
+    slug: "faillissementen",
+    name: "Faillissementen wegvervoer",
+    category: "government",
+    kicker: "Road transport bankruptcies",
+    status: "LIVE",
+    tone: "amber",
+    summary:
+      "Dutch bankruptcy data for road transport (SBI 49) traded against the diesel price. A live early-warning view of an entire sector.",
+    points: [
+      "Dutch SBI 49 bankruptcy filings",
+      "Correlated with the diesel price",
+      "Live sector early-warning",
+    ],
+    href: "https://faillissementen.laserraptorai.duckdns.org",
+    hrefLabel: "faillissementen",
+    domain: "faillissementen.laserraptorai.duckdns.org",
   },
 ];
 
@@ -99,8 +203,6 @@ export const ARSENAL: ArsenalItem[] = [
     title: "DMC-12",
     meta: "1981 · 88 MPH",
     body: "Stainless steel, gull-wing doors, a flux capacitor in the back. The only car that treated a speed limit as a design goal.",
-    image: "/img/raptor-dmc.webp",
-    imageAlt: "A raptor with laser eyes standing on a neon DeLorean on a synthwave grid",
     span: "lg:col-span-3",
   },
   {
@@ -129,8 +231,6 @@ export const ARSENAL: ArsenalItem[] = [
     title: "Velociraptor",
     meta: "75 M BC · NAMESAKE",
     body: "Pack hunter, apex predator, featherweight. Small, fast, and smarter than the fossil record first suggested.",
-    image: "/img/field-notes.webp",
-    imageAlt: "Ink drawing of a raptor in a red jacket with a railgun on a ruined highway",
     span: "lg:col-span-2",
   },
 ];

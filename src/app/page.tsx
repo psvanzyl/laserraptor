@@ -123,8 +123,8 @@ export default function HomePage() {
               <h2 className="mt-4 text-[clamp(1.9rem,4vw,3.1rem)]">Products from the workshop.</h2>
             </div>
             <p className="max-w-sm text-sm text-muted">
-              Two tracks, one standard: real data, real edges, no filler. Every product runs its own
-              domain under this brand.
+              Every product runs its own domain under this brand. Same standard, real
+              data, no filler.
             </p>
           </Reveal>
 
@@ -247,7 +247,7 @@ export default function HomePage() {
         <div className="house grid gap-12 lg:grid-cols-[1fr_1fr]">
           <Reveal>
             <p className="eyebrow">03 / The lab</p>
-            <h2 className="mt-4 text-[clamp(1.9rem,4vw,3.1rem)]">One room. Two products. No excuses.</h2>
+            <h2 className="mt-4 text-[clamp(1.9rem,4vw,3.1rem)]">One room. The whole line. No excuses.</h2>
             <p className="mt-6 max-w-[54ch] text-body">
               Design, engineering, data pipelines and copy all happen in the same room. That is why
               the sites are fast, the numbers match, and the text does not read like it was assembled
