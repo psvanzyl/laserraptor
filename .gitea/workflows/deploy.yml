@@ -1,0 +1,62 @@
+# Streamlined deploy pipeline for Gitea -> Coolify.
+# Copy to .gitea/workflows/deploy.yml in a repo and fill in the env block.
+
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, linux]
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build and test
+        run: |
+          echo "build step placeholder"
+
+      - name: Trigger Coolify deploy
+        env:
+          COOLIFY_TOKEN: $(cat /root/.config/coolify_api_token)
+          COOLIFY_URL: http://192.168.178.132:8000
+          COOLIFY_APP_UUID: rwuixjdw41j1zgiwkngkkig3
+        run: |
+          curl -sS -X POST \
+            "${COOLIFY_URL}/api/v1/deploy?uuid=${COOLIFY_APP_UUID}&force=true" \
+            -H "Authorization: Bearer ${COOLIFY_TOKEN}" \
+            -w "\nHTTP %{http_code}\n" \
+            -o /tmp/deploy.json
+          cat /tmp/deploy.json
+          grep -q 'deployment_uuid\|"status":true' /tmp/deploy.json || { echo "::error::Coolify deploy trigger failed"; exit 1; }
+
+      - name: Verify live site
+        env:
+          LIVE_URL: https://laserraptor.eu
+        run: |
+          set +e
+          ok=no
+          for i in $(seq 1 24); do
+            code=$(curl -s -o /dev/null -m 30 -w '%{http_code}' "${LIVE_URL}/")
+            echo "attempt $i: HTTP $code"
+            [ "$code" = "200" ] && { ok=yes; break; }
+            sleep 5
+          done
+          if [ "$ok" != "yes" ]; then
+            echo "::error::live site did not return 200"
+            exit 1
+          fi
+          echo "deploy verified: ${LIVE_URL}"
+
+      - name: Alert on failure
+        if: failure()
+        run: |
+          echo "DEPLOY FAILED" >&2
