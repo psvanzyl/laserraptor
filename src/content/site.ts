@@ -14,163 +14,114 @@ export const SITE = {
   ],
 };
 
-export type ProductCategory = "web app" | "app" | "government";
+export type ClusterId = "wego" | "gavel" | "dex";
 
-export type Product = {
-  slug: string;
+export type ClusterProject = {
   name: string;
-  category: ProductCategory;
+  href: string;
+  note?: string;
+};
+
+export type Cluster = {
+  slug: ClusterId;
+  name: string;
   kicker: string;
   status: "LIVE" | "IN THE WORKSHOP";
   tone: "magenta" | "cyan" | "amber";
   summary: string;
   points: string[];
-  href?: string;
-  hrefLabel?: string;
+  href: string;
+  hrefLabel: string;
   domain: string;
+  projects: ClusterProject[];
 };
 
-export const CATEGORY_META: Record<ProductCategory, { title: string; blurb: string }> = {
-  "web app": {
-    title: "Web apps",
-    blurb: "Open in any browser. Same official data, one schema, one standard.",
+export const CLUSTER_META: Record<ClusterId, { title: string; blurb: string }> = {
+  wego: {
+    title: "Wego",
+    blurb: "Zero-emission transport and charging data. Official registers turned into live dashboards.",
   },
-  app: {
-    title: "Mobile apps",
-    blurb: "Native Android builds of the line. On the phone, over a bad connection.",
+  gavel: {
+    title: "Gavel",
+    blurb: "Auction data harvested, normalised and served as maps, filters and dossiers.",
   },
-  government: {
-    title: "Government data projects",
-    blurb: "Public registers, court data and EU datasets, turned into something usable.",
+  dex: {
+    title: "Dex",
+    blurb: "Every card, every player, every record - one index per subject.",
   },
 };
 
-export const PRODUCTS: Product[] = [
+export const CLUSTERS: Cluster[] = [
   {
-    slug: "realty",
-    name: "Realty",
-    category: "government",
-    kicker: "Property auctions · ZVG",
+    slug: "wego",
+    name: "Wego",
+    kicker: "Zero-emission & charging",
     status: "LIVE",
     tone: "cyan",
     summary:
-      "German foreclosure (Zwangsversteigerung) auctions with photos, court documents and a dossier per object. The property portal on the Gavel engine — this is the real website.",
+      "Transport, charging and zero-emission data for the Netherlands and Europe. Official registers turned into live dashboards and monitors - the full Wego line, not one card.",
     points: [
-      "Zwangsversteigerung listings from official courts",
-      "Photos and documents per object",
-      "DE · EN · NL · FR · IT",
+      "6 live dashboards on the Wego portal",
+      "Official CBS, NDW and ACEA sources",
+      "Per-municipality and per-brand detail",
     ],
-    href: "https://realty.gavel.laserraptor.eu",
-    hrefLabel: "realty.gavel",
-    domain: "realty.gavel.laserraptor.eu",
+    href: "https://wegoze.duckdns.org",
+    hrefLabel: "wegoze",
+    domain: "wegoze.duckdns.org",
+    projects: [
+      { name: "Sportlaadpalen", href: "https://wegoze.duckdns.org/dashboards/sportlaadpalen/", note: "Charging vs sports locations" },
+      { name: "Faillissementen wegvervoer", href: "https://wegoze.duckdns.org/dashboards/faillissementen/", note: "SBI 49 bankruptcies vs diesel" },
+      { name: "Vrachtwagenheffing Netwerk", href: "https://wegoze.duckdns.org/dashboards/vrachtwagenheffing/", note: "Truck toll network" },
+      { name: "Laadpalenviewer", href: "https://wegoze.duckdns.org/dashboards/laadpalen/", note: "Charge points map" },
+      { name: "AanZET ZE-truck Prijstracker", href: "https://wegoze.duckdns.org/dashboards/aanzet/", note: "Zero-emission truck prices" },
+      { name: "ZE-truck groei", href: "https://wegoze.duckdns.org/dashboards/ze-trucks/", note: "EU truck electrification" },
+      { name: "DepotCharge", href: "https://wego.laserraptor.eu/projects/depotcharge", note: "Depot charging monitor" },
+      { name: "Battery Strategy", href: "https://wego.laserraptor.eu/projects/batterystrategy", note: "Dutch battery ecosystem" },
+    ],
   },
   {
     slug: "gavel",
     name: "Gavel",
-    category: "government",
     kicker: "Auction engine",
     status: "LIVE",
     tone: "magenta",
     summary:
-      "The engine under the line: official auction data harvested, normalised and served as maps, filters and dossiers. Realty is its first live portal on EU foreclosure data.",
+      "Official auction data harvested, normalised and served as maps, filters and dossiers. Realty is the first live portal on EU foreclosure data; Hardware Gavel follows the same standard.",
     points: [
-      "Official sources, deduplicated and normalised",
+      "Official court and auction sources",
       "One record per object, one price",
       "Map, list and dossier views over the same data",
     ],
     href: "https://realty.gavel.laserraptor.eu",
     hrefLabel: "realty.gavel",
-    domain: "gavel.laserraptor.eu",
-  },
-  {
-    slug: "hardware",
-    name: "Hardware Gavel",
-    category: "web app",
-    kicker: "PC, server and laptop auctions",
-    status: "LIVE",
-    tone: "amber",
-    summary:
-      "Business hardware sold through public auctions across Europe: servers, laptops, routers. Follow lots, get a dossier, bid with the same sharp standard.",
-    points: [
-      "PC, server and laptop lots across Europe",
-      "Live and upcoming auctions",
-      "Dossier per device, from the official notice",
+    domain: "realty.gavel.laserraptor.eu",
+    projects: [
+      { name: "Realty", href: "https://realty.gavel.laserraptor.eu", note: "German foreclosure auctions" },
+      { name: "Hardware Gavel", href: "https://hardware.gavel.laserraptor.eu", note: "PC, server and laptop auctions" },
+      { name: "Gavel engine", href: "https://realty.gavel.laserraptor.eu", note: "The platform under the line" },
     ],
-    href: "https://hardware.gavel.laserraptor.eu",
-    hrefLabel: "hardware.gavel",
-    domain: "hardware.gavel.laserraptor.eu",
   },
   {
-    slug: "carddex",
-    name: "Pokédex / Carddex",
-    category: "app",
-    kicker: "Trading cards",
+    slug: "dex",
+    name: "Dex",
+    kicker: "Card & player indexes",
     status: "LIVE",
     tone: "cyan",
     summary:
-      "Every Pokémon card, in every language, with prices. Scan, search and sleeve your collection — on the web and as an Android app.",
+      "Every Pokemon card, every footballer, every rugby player - one record per subject, one index, one standard. Web and Android.",
     points: [
-      "Every Pokémon card, every language",
+      "Every card and player, every language",
       "Live market prices",
-      "Android app + web",
+      "Web + Android",
     ],
     href: "https://poke.dex.laserraptor.eu",
     hrefLabel: "poke.dex",
     domain: "poke.dex.laserraptor.eu",
-  },
-  {
-    slug: "footballdex",
-    name: "Footballdex",
-    category: "web app",
-    kicker: "Footballers",
-    status: "LIVE",
-    tone: "cyan",
-    summary:
-      "Every footballer in the world, searchable. One record per player, one source of truth, fast.",
-    points: [
-      "Every footballer in the world, searchable",
-      "One record per player",
-      "Fast autocomplete over the line",
+    projects: [
+      { name: "Pokédex / Carddex", href: "https://poke.dex.laserraptor.eu", note: "Every Pokémon card, every language" },
+      { name: "Footballdex", href: "https://football.dex.laserraptor.eu", note: "Every footballer in the world" },
+      { name: "Rugbydex", href: "https://rugby.dex.laserraptor.eu", note: "Every rugby player in the world" },
     ],
-    href: "https://football.dex.laserraptor.eu",
-    hrefLabel: "football.dex",
-    domain: "football.dex.laserraptor.eu",
-  },
-  {
-    slug: "rugbydex",
-    name: "Rugbydex",
-    category: "web app",
-    kicker: "Rugby players",
-    status: "LIVE",
-    tone: "cyan",
-    summary:
-      "Every rugby player in the world, in one index. The same one-record-per-person standard as the other dexs.",
-    points: [
-      "Every rugby player in the world",
-      "One record per player",
-      "Sharp, searchable front end",
-    ],
-    href: "https://rugby.dex.laserraptor.eu",
-    hrefLabel: "rugby.dex",
-    domain: "rugby.dex.laserraptor.eu",
-  },
-  {
-    slug: "faillissementen",
-    name: "Faillissementen wegvervoer",
-    category: "government",
-    kicker: "Road transport bankruptcies",
-    status: "LIVE",
-    tone: "amber",
-    summary:
-      "Dutch bankruptcy data for road transport (SBI 49) traded against the diesel price. A live early-warning view of an entire sector.",
-    points: [
-      "Dutch SBI 49 bankruptcy filings",
-      "Correlated with the diesel price",
-      "Live sector early-warning",
-    ],
-    href: "https://faillissementen.laserraptorai.duckdns.org",
-    hrefLabel: "faillissementen",
-    domain: "faillissementen.laserraptorai.duckdns.org",
   },
 ];
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import type { Product } from "@/content/site";
+import type { Cluster } from "@/content/site";
 
-export default function ProductCard({ product, index }: { product: Product; index: number }) {
+export default function ProductCard({ product, index }: { product: Cluster; index: number }) {
   const live = product.status === "LIVE";
   const toneMap = { magenta: "text-magenta", cyan: "text-cyan", amber: "text-amber-300" } as const;
   const dotMap = { magenta: "bg-magenta", cyan: "bg-cyan", amber: "bg-amber-300" } as const;
@@ -12,7 +12,7 @@ export default function ProductCard({ product, index }: { product: Product; inde
     <article className="bevel panel tilt group relative flex h-full flex-col overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3">
         <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
-          {product.category}
+          {product.kicker}
         </span>
         <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
           <span className={`h-1.5 w-1.5 rounded-full ${dot} shadow-[0_0_8px_currentColor] ${accent}`} />
@@ -36,6 +36,28 @@ export default function ProductCard({ product, index }: { product: Product; inde
             </li>
           ))}
         </ul>
+
+        <div className="mt-6 border-t border-line-soft pt-4">
+          <p className="label mb-3">Projects in this cluster</p>
+          <ul className="space-y-1.5">
+            {product.projects.map((proj) => (
+              <li key={proj.name}>
+                <a
+                  href={proj.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink transition-colors hover:text-magenta"
+                >
+                  <span className="text-muted group-hover:text-magenta">▸</span>
+                  {proj.name}
+                  {proj.note ? (
+                    <span className="text-muted normal-case tracking-normal">— {proj.note}</span>
+                  ) : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-8">
           <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">

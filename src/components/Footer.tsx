@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ENTITY } from "@/content/legal-docs";
-import { PRODUCTS, SITE } from "@/content/site";
+import { CLUSTERS, SITE } from "@/content/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -28,17 +28,11 @@ export default function Footer() {
           </div>
 
           <FooterCol title="Products">
-            {PRODUCTS.map((p) =>
-              p.href ? (
-                <a key={p.slug} href={p.href} rel="noreferrer" className="footer-link">
-                  {p.name} <span className="text-muted">↗</span>
-                </a>
-              ) : (
-                <Link key={p.slug} href="/products" className="footer-link">
-                  {p.name} <span className="text-muted">· soon</span>
-                </Link>
-              ),
-            )}
+            {CLUSTERS.map((c) => (
+              <a key={c.slug} href={c.href} rel="noreferrer" className="footer-link">
+                {c.name} <span className="text-muted">↗</span>
+              </a>
+            ))}
           </FooterCol>
 
           <FooterCol title="The lab">

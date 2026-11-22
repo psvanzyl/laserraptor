@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
-import { PRODUCTS, SITE } from "@/content/site";
+import { CLUSTERS, SITE } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -77,22 +77,22 @@ export default function ContactPage() {
                 <span className="label">The line — status board</span>
               </div>
               <ul className="divide-y divide-line-soft">
-                {PRODUCTS.map((product) => (
-                  <li key={product.slug} className="flex items-center justify-between gap-4 px-5 py-4">
+                {CLUSTERS.map((cluster) => (
+                  <li key={cluster.slug} className="flex items-center justify-between gap-4 px-5 py-4">
                     <div>
                       <p className="font-display text-sm uppercase tracking-[0.06em] text-ink">
-                        {product.name}
+                        {cluster.name}
                       </p>
                       <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                        {product.domain}
+                        {cluster.domain}
                       </p>
                     </div>
                     <span
                       className={`font-mono text-[9.5px] uppercase tracking-[0.18em] ${
-                        product.status === "LIVE" ? "text-cyan" : "text-muted"
+                        cluster.status === "LIVE" ? "text-cyan" : "text-muted"
                       }`}
                     >
-                      {product.status}
+                      {cluster.status}
                     </span>
                   </li>
                 ))}

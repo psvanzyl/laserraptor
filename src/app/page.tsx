@@ -6,7 +6,7 @@ import TimeCircuits from "@/components/TimeCircuits";
 import TronCycle from "@/components/TronCycle";
 import AkiraBike from "@/components/AkiraBike";
 import RubiksCube from "@/components/RubiksCube";
-import { ARSENAL, PRINCIPLES, PRODUCTS } from "@/content/site";
+import { ARSENAL, CLUSTERS, PRINCIPLES } from "@/content/site";
 
 export default function HomePage() {
   return (
@@ -99,7 +99,7 @@ export default function HomePage() {
         <div className="house relative">
           <dl className="grid grid-cols-1 divide-y divide-line border-t border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {[
-              ["02", "Products in the line"],
+              ["03", "Clusters in the line"],
               ["01", "Lab, Den Haag"],
               ["00", "Cookies set"],
             ].map(([value, label]) => (
@@ -128,10 +128,10 @@ export default function HomePage() {
             </p>
           </Reveal>
 
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
-            {PRODUCTS.map((product, i) => (
-              <Reveal key={product.slug} delay={i * 90}>
-                <ProductCard product={product} index={i} />
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {CLUSTERS.map((cluster, i) => (
+              <Reveal key={cluster.slug} delay={i * 90}>
+                <ProductCard product={cluster} index={i} />
               </Reveal>
             ))}
           </div>
