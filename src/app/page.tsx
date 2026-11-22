@@ -131,7 +131,7 @@ export default function HomePage() {
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {CLUSTERS.map((cluster, i) => (
               <Reveal key={cluster.slug} delay={i * 90}>
-                <ProductCard product={cluster} index={i} />
+                <ProductCard product={cluster} index={i} compact={cluster.slug !== "wego"} />
               </Reveal>
             ))}
           </div>

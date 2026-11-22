@@ -64,3 +64,9 @@ when the build runs, it silently builds the previous head. Confirm the remote ha
 Root cause found at last: corrupt encrypted column on Coolify app 70. applications.git_https_password was empty-but-non-NULL; Laravel tries to decrypt it during generateGitImportCommands() -> gitHttpsCredentialConfigOption() -> usesGitHttpsCredential(), throws DecryptException 'The payload is invalid', aborting every managed deploy at the git-import step. All earlier theories (Public-GitHub source mangling the URL, Gitea URL form) were red herrings. FIX: update applications set git_https_password=null, git_https_username=null where uuid='rwuixjdw41j1zgiwkngkkig3'.
 VERIFIED: managed deploy 1vn1fkskp50jza1jregrzvgp finished on commit f076396 (logo), built image rwuixjdw41j1zgiwkngkkig3:f076396..., ran container rwuixjdw41j1zgiwkngkkig3-20261121T205021. Live checks all 200 (home/products/contact/favicon), logo eye present, no lightning, no gavelll refs, info@laserraptor.eu present. Pipeline green. Manual container 173521 retired.
 Current app 70 state: source_type/source_id null, git_repository=Gitea URL, branch main, commit HEAD, git_https_user/pass null.
+
+## 2026-11-22 — Portfolio reorganised into clusters
+- Replaced the fragmented 7-card category view (Web apps / Mobile apps / Government data projects) with 3 cluster cards: Wego, Gavel, Dex.
+- Faillissementen wegvervoer is no longer a standalone laserraptor card linking to the duckdns URL; it now lives inside the Wego cluster as a project (linking to wegoze.duckdns.org/dashboards/faillimpsementen/).
+- Each cluster card lists its projects with links, showing the full family (Wego: 8 projects, Gavel: 3, Dex: 3).
+- Commit 3d7a7cb, deployed container ...:3d7a7cb, verified live (home + products + contact).

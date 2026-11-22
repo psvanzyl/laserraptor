@@ -3,7 +3,7 @@ import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import ProductCard from "@/components/ProductCard";
 import { CLUSTER_META, CLUSTERS } from "@/content/site";
-import type { Cluster, ClusterId } from "@/content/site";
+import type { ClusterId } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "The line",
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 const ORDER: ClusterId[] = ["wego", "gavel", "dex"];
 
 export default function ProductsPage() {
+  const wego = CLUSTERS.find((c) => c.slug === "wego")!;
+  const small = CLUSTERS.filter((c) => c.slug !== "wego");
   return (
     <>
       <section className="relative overflow-hidden border-b border-line">
@@ -34,33 +36,39 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {ORDER.map((id) => {
-        const items = CLUSTERS.filter((c) => c.slug === id);
-        if (!items.length) return null;
-        const meta = CLUSTER_META[id];
-        const cluster = items[0];
-        return (
-          <section
-            key={id}
-            className={`border-b border-line py-16 sm:py-20 ${id === "gavel" ? "bg-void/40" : ""}`}
-            id={id}
-          >
-            <div className="house">
-              <Reveal className="max-w-2xl border-b border-line-soft pb-6">
-                <p className="label">{meta.title.toUpperCase()}</p>
-                <h2 className="mt-3 text-[clamp(1.8rem,3.8vw,2.9rem)]">{meta.title}</h2>
-                <p className="mt-3 text-sm text-muted">{meta.blurb}</p>
-              </Reveal>
+      <section className="border-b border-line py-16 sm:py-20" id="wego">
+        <div className="house">
+          <Reveal className="max-w-2xl border-b border-line-soft pb-6">
+            <p className="label">{CLUSTER_META.wego.title.toUpperCase()}</p>
+            <h2 className="mt-3 text-[clamp(1.8rem,3.8vw,2.9rem)]">{CLUSTER_META.wego.title}</h2>
+            <p className="mt-3 text-sm text-muted">{CLUSTER_META.wego.blurb}</p>
+          </Reveal>
+          <div className="mt-10">
+            <Reveal delay={60}>
+              <ProductCard product={wego} index={0} />
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
-              <div className="mt-10 grid gap-5 md:grid-cols-1">
-                <Reveal delay={60}>
-                  <ProductCard product={cluster} index={CLUSTERS.indexOf(cluster)} />
-                </Reveal>
-              </div>
-            </div>
-          </section>
-        );
-      })}
+      <section className="border-b border-line py-16 sm:py-20 bg-void/40">
+        <div className="house">
+          <Reveal className="max-w-2xl border-b border-line-soft pb-6">
+            <p className="label">GAVEL · DEX</p>
+            <h2 className="mt-3 text-[clamp(1.8rem,3.8vw,2.9rem)]">The other two clusters.</h2>
+            <p className="mt-3 text-sm text-muted">
+              Auction data and card/player indexes. Same engine, same standard, smaller families.
+            </p>
+          </Reveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {small.map((cluster, i) => (
+              <Reveal key={cluster.slug} delay={i * 90}>
+                <ProductCard product={cluster} index={i + 1} compact />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="py-20">
         <div className="house">
