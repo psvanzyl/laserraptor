@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SITE } from "@/content/site";
+import Lockup from "./Lockup";
 
 const MENU_ID = "site-menu";
 
@@ -26,10 +27,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b border-line/80 bg-canvas/85 backdrop-blur-md">
       <div className="house flex h-[57px] items-center justify-between gap-6">
         <Link href="/" className="group flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
-          <RaptorMark />
-          <span className="chrome font-display text-[15px] leading-none tracking-[0.14em] sm:text-base">
-            LASERRAPTOR
-          </span>
+          <Lockup />
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
@@ -113,7 +111,5 @@ export default function Header() {
 }
 
 
-function RaptorMark() {
-  return <img src="/mark.svg" width="24" height="24" alt="" aria-hidden="true" className="shrink-0" />;
-}
+
 
