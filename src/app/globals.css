@@ -451,3 +451,8 @@
     transform: none;
   }
 }
+
+/* Cluster grid: an odd trailing card spans the empty column. */
+.cluster-grid > *:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}

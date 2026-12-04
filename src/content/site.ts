@@ -63,7 +63,7 @@ export const CLUSTERS: Cluster[] = [
     status: "LIVE",
     tone: "amber",
     summary:
-      "An Olares-style desktop of free and open-source software — but pure software, on LaserRaptor's own EU hardware. Chat, image generation and transcription run on our GPUs. The software stays free; the only bill is EU-hosted model usage. Uptime is measured and published from day one.",
+      "Free, open-source AI on our own EU hardware — chat, image generation, transcription. The software is free; you pay only for model usage.",
     points: [
       "Free and open-source software, EU hardware",
       "Browser desktop with the apps pre-installed",

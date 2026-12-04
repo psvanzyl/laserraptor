@@ -28,9 +28,9 @@ export default function ProductsPage() {
               The <span className="chrome">whole workshop.</span>
             </h1>
             <p className="mt-6 max-w-[56ch] text-body">
-              Three clusters, one standard. Wego, Gavel and Dex each group a family of projects
-              under one engine: official data, one schema, and a front end that does not waste
-              your time.
+              Four clusters, one standard. Play, Wego, Gavel and Dex each group a family of projects
+              under one engine: free and open-source software, official data, and a front end that
+              does not waste your time.
             </p>
           </Reveal>
         </div>
@@ -54,13 +54,13 @@ export default function ProductsPage() {
       <section className="border-b border-line py-16 sm:py-20 bg-void/40">
         <div className="house">
           <Reveal className="max-w-2xl border-b border-line-soft pb-6">
-            <p className="label">GAVEL · DEX</p>
-            <h2 className="mt-3 text-[clamp(1.8rem,3.8vw,2.9rem)]">The other two clusters.</h2>
+            <p className="label">PLAY · GAVEL · DEX</p>
+            <h2 className="mt-3 text-[clamp(1.8rem,3.8vw,2.9rem)]">The other three clusters.</h2>
             <p className="mt-3 text-sm text-muted">
-              Auction data and card/player indexes. Same engine, same standard, smaller families.
+              Free open-source AI, auction data and card/player indexes. Same engine, same standard.
             </p>
           </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <div className="mt-10 cluster-grid grid gap-5 md:grid-cols-2">
             {small.map((cluster, i) => (
               <Reveal key={cluster.slug} delay={i * 90}>
                 <ProductCard product={cluster} index={i + 1} compact />
