@@ -4,7 +4,7 @@ export const SITE = {
   url: "https://laserraptor.eu",
   tagline: "Software with sharp teeth",
   description:
-    "LaserRaptor is an independent software lab in Den Haag. Web apps, mobile apps and data tools for public procurement and government data — Gavel, Realty, the dexs and whatever hatches next.",
+    "LaserRaptor is an independent software lab in Den Haag. Free and open-source software on our own EU hardware — web apps, mobile apps, data tools and Play, our open-source AI playground. The only bill: EU-hosted model usage.",
   email: "info@laserraptor.eu",
   location: "Den Haag, NL",
   nav: [
@@ -14,7 +14,7 @@ export const SITE = {
   ],
 };
 
-export type ClusterId = "wego" | "gavel" | "dex";
+export type ClusterId = "play" | "wego" | "gavel" | "dex";
 
 export type ClusterProject = {
   name: string;
@@ -37,6 +37,10 @@ export type Cluster = {
 };
 
 export const CLUSTER_META: Record<ClusterId, { title: string; blurb: string }> = {
+  play: {
+    title: "Play",
+    blurb: "A web desktop of free, open-source AI on our own EU hardware. You pay only for model usage.",
+  },
   wego: {
     title: "Wego",
     blurb: "Zero-emission transport and charging data. Official registers turned into live dashboards.",
@@ -52,6 +56,32 @@ export const CLUSTER_META: Record<ClusterId, { title: string; blurb: string }> =
 };
 
 export const CLUSTERS: Cluster[] = [
+  {
+    slug: "play",
+    name: "Play",
+    kicker: "Open-source AI playground",
+    status: "LIVE",
+    tone: "amber",
+    summary:
+      "An Olares-style desktop of free and open-source software — but pure software, on LaserRaptor's own EU hardware. Chat, image generation and transcription run on our GPUs. The software stays free; the only bill is EU-hosted model usage. Uptime is measured and published from day one.",
+    points: [
+      "Free and open-source software, EU hardware",
+      "Browser desktop with the apps pre-installed",
+      "Public status page — we publish what we measure",
+    ],
+    // TODO: swap hrefs to play.laserraptor.eu / desk.laserraptor.eu once the Strato CNAMEs exist
+    href: "https://play.laserraptorai.duckdns.org",
+    hrefLabel: "play",
+    domain: "play.laserraptor.eu",
+    projects: [
+      { name: "Remote desktop", href: "https://desk.laserraptorai.duckdns.org", note: "A Linux desktop in the browser" },
+      { name: "Ask the Raptor", href: "https://laserraptor.eu", note: "AI chat on EU-hosted models" },
+      { name: "EU model access", href: "https://broomy.laserraptor.eu", note: "OpenAI-compatible endpoint" },
+      { name: "TubeHaus", href: "https://tube.laserraptor.eu", note: "Your own video library" },
+      { name: "Nextcloud", href: "https://nextcloud.laserraptor.eu", note: "Files, calendar, contacts" },
+      { name: "Live status", href: "https://status.laserraptorai.duckdns.org/status/play", note: "Published uptime for every app" },
+    ],
+  },
   {
     slug: "wego",
     name: "Wego",
@@ -199,6 +229,11 @@ export const PRINCIPLES = [
   },
   {
     n: "03",
+    title: "Free software, our hardware",
+    body: "Play and every app in it are free and open source, running on our own EU hardware. Privacy by infrastructure, not by policy. The only bill is usage of EU-hosted AI models.",
+  },
+  {
+    n: "04",
     title: "No dark patterns",
     body: "No fake urgency, no pre-ticked boxes, no newsletter trap. The exit is as easy as the entrance, and that is a design rule, not a courtesy.",
   },
