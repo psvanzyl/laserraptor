@@ -26,10 +26,10 @@ jobs:
 
       - name: Trigger Coolify deploy
         env:
-          COOLIFY_TOKEN: $(cat /root/.config/coolify_api_token)
           COOLIFY_URL: http://192.168.178.132:8000
           COOLIFY_APP_UUID: rwuixjdw41j1zgiwkngkkig3
         run: |
+          COOLIFY_TOKEN=$(cat /root/.config/coolify_api_token)
           curl -sS -X POST \
             "${COOLIFY_URL}/api/v1/deploy?uuid=${COOLIFY_APP_UUID}&force=true" \
             -H "Authorization: Bearer ${COOLIFY_TOKEN}" \
